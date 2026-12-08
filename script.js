@@ -46,7 +46,10 @@ form.addEventListener("submit", async (e) => {
     form.reset();
     status.textContent = "Thank you! Your information has been sent.";
   } catch (err) {
-    status.textContent = "Sorry, something went wrong. Please try again later.";
+    status.textContent = /activat/i.test(err.message)
+      ? "Almost there! This form is waiting to be activated by the site owner. Please try again soon."
+      : "Sorry, something went wrong. Please try again later.";
+    console.warn("Form submission failed:", err.message);
   } finally {
     button.disabled = false;
   }
