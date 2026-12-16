@@ -23,36 +23,39 @@ toggle.addEventListener("click", () => {
   toggle.setAttribute("aria-expanded", String(open));
 });
 
-// Contact form: send through FormSubmit without leaving the page
-const form = document.getElementById("contact-form");
-const status = form.querySelector(".form-status");
+// Forms: send through FormSubmit without leaving the page
+document.querySelectorAll(".fs-form").forEach((form) => {
+  const status = form.querySelector(".form-status");
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const button = form.querySelector("button");
-  button.disabled = true;
-  status.textContent = "Sending...";
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const button = form.querySelector("button");
+    button.disabled = true;
+    status.textContent = "Sending...";
 
-  try {
-    const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: new FormData(form),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || data.success === "false" || data.success === false) {
-      throw new Error(data.message || "Request failed");
+    try {
+      const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === "false" || data.success === false) {
+        throw new Error(data.message || "Request failed");
+      }
+      form.reset();
+      status.textContent = form.classList.contains("join-form")
+        ? "Thanks for signing up! We'll email you with the details of an upcoming call."
+        : "Thank you! Your information has been sent.";
+    } catch (err) {
+      status.textContent = /activat/i.test(err.message)
+        ? "Almost there! This form is waiting to be activated by the site owner. Please try again soon."
+        : "Sorry, something went wrong. Please try again later.";
+      console.warn("Form submission failed:", err.message);
+    } finally {
+      button.disabled = false;
     }
-    form.reset();
-    status.textContent = "Thank you! Your information has been sent.";
-  } catch (err) {
-    status.textContent = /activat/i.test(err.message)
-      ? "Almost there! This form is waiting to be activated by the site owner. Please try again soon."
-      : "Sorry, something went wrong. Please try again later.";
-    console.warn("Form submission failed:", err.message);
-  } finally {
-    button.disabled = false;
-  }
+  });
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();

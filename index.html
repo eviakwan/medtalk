@@ -22,6 +22,7 @@
       <a href="#medtalk" data-tab="medtalk">MedTalk</a>
       <a href="#goal" data-tab="goal">Our Goal</a>
       <a href="#project" data-tab="project">Project</a>
+      <a href="#join" data-tab="join">Join Us</a>
       <a href="#contact" data-tab="contact">Contact Us</a>
     </nav>
   </header>
@@ -208,6 +209,97 @@
       </div>
     </section>
 
+    <!-- JOIN US -->
+    <section id="join" class="panel" hidden>
+      <h1>Join Us</h1>
+      <p class="lead">Have questions about becoming a doctor, nurse or any other healthcare professional? Join a Med Talk Q&amp;A call and ask a real doctor yourself!</p>
+      <p>Med Talk Q&amp;A calls are small, friendly video calls where students and anyone curious about medicine can talk with a healthcare professional and Evia. It's your chance to ask the questions you've always wondered about, in a relaxed setting where no question is too small.</p>
+
+      <div class="block">
+        <h2>Who Can Join</h2>
+        <ul class="list">
+          <li><strong>Students of any age</strong> who are curious about science, medicine or healthcare careers.</li>
+          <li><strong>Anyone thinking about a career change</strong> into the healthcare field.</li>
+          <li><strong>Parents and teachers</strong> who want to help a young person learn more about medicine.</li>
+        </ul>
+        <p>No experience is needed. Just bring your curiosity!</p>
+      </div>
+
+      <div class="block">
+        <h2>How It Works</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>1. Sign Up</h3>
+            <p>Fill out the short form below and tell us what you'd like to ask or which careers interest you.</p>
+          </div>
+          <div class="card">
+            <h3>2. Get Your Invite</h3>
+            <p>We'll email you the date, time and video call link for an upcoming session.</p>
+          </div>
+          <div class="card">
+            <h3>3. Ask Away</h3>
+            <p>Join the call, meet the doctor and Evia, and ask your questions live.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2>Questions You Could Ask</h2>
+        <ul class="list">
+          <li>What made you want to go into medicine?</li>
+          <li>What classes should I take in high school or college?</li>
+          <li>What does a normal day at work look like for you?</li>
+          <li>What is the hardest part of your job, and what is the best part?</li>
+          <li>What advice would you give to someone my age?</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2>Good to Know</h2>
+        <ul class="list">
+          <li><strong>It's free.</strong> There is no cost to join a Q&amp;A call.</li>
+          <li><strong>Under 18?</strong> Please ask a parent or guardian for permission before signing up, and have them fill out the form with you.</li>
+          <li><strong>Educational only.</strong> These calls are for learning about healthcare careers. Our guests can't give personal medical advice, diagnoses or treatment during the calls.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2>Sign Up for a Call</h2>
+        <form class="fs-form join-form" action="https://formsubmit.co/evia.kwan@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New Med Talk Q&amp;A call sign-up">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off">
+          <label>
+            <span>Name <span class="req">*</span></span>
+            <input type="text" name="name" required autocomplete="name">
+          </label>
+          <label>
+            <span>Email <span class="req">*</span></span>
+            <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          </label>
+          <label>
+            <span>Age or grade <span class="req">*</span></span>
+            <input type="text" name="age_or_grade" required placeholder="e.g. 9th grade, college, adult">
+          </label>
+          <label>
+            <span>Careers you're interested in <span class="opt">(optional)</span></span>
+            <input type="text" name="interests" placeholder="e.g. surgery, nursing, pediatrics">
+          </label>
+          <label>
+            <span>What questions would you like to ask? <span class="opt">(optional)</span></span>
+            <textarea name="questions" rows="4"></textarea>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="guardian_permission" value="Yes, or I am 18 or older" required>
+            <span>I am 18 or older, or I have a parent or guardian's permission to join. <span class="req">*</span></span>
+          </label>
+          <button type="submit" class="btn btn-solid">Sign Me Up</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <!-- CONTACT -->
     <section id="contact" class="panel" hidden>
       <h1>Contact Us</h1>
@@ -237,7 +329,7 @@
   <section class="signup" id="form">
     <h2>Get in Touch</h2>
     <p>Leave your details and we'll reach out.</p>
-    <form id="contact-form" action="https://formsubmit.co/evia.kwan@gmail.com" method="POST">
+    <form id="contact-form" class="fs-form" action="https://formsubmit.co/evia.kwan@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New Med Talk website submission">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
